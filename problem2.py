@@ -1,3 +1,4 @@
+import string
 """
 Problem 2: Dictionary Operations and Nested Structures
 Practice working with Python dictionaries - creating, accessing, modifying, and nesting them.
@@ -23,7 +24,14 @@ def create_student_record(name, age, major, gpa):
     """
     # TODO: Implement this function
     # Return a dictionary with the provided information
-    pass
+    student = {
+        'name': name,
+         'age' : age,
+         'major':major,
+         'gpa': gpa
+    }
+    return student
+    
 
 
 def get_value_safely(dictionary, key, default=None):
@@ -47,7 +55,8 @@ def get_value_safely(dictionary, key, default=None):
     """
     # TODO: Implement this function
     # Hint: Use the .get() method or check if key in dictionary
-    pass
+    return dictionary.get(key, default)
+    
 
 
 def merge_dictionaries(dict1, dict2):
@@ -67,7 +76,10 @@ def merge_dictionaries(dict1, dict2):
     """
     # TODO: Implement this function
     # Create a new dictionary with items from both
-    pass
+    merged = dict1.copy()   
+    merged.update(dict2)
+    return merged    
+    
 
 
 def count_word_frequency(text):
@@ -88,10 +100,19 @@ def count_word_frequency(text):
     # TODO: Implement this function
     # Steps:
     # 1. Convert text to lowercase
+    text_lower = text.lower()
     # 2. Remove punctuation (you can use .replace() or import string)
+    for p in string.punctuation:
+        text_lower = text.replace(p, "")
     # 3. Split into words
+    words = text_lower.split()
     # 4. Count each word's frequency
-    pass
+    word_count = {}
+    for word in words:
+        word_count[word] = word_count.get(word, 0) + 1
+
+    return word_count
+    
 
 
 def invert_dictionary(dictionary):
@@ -111,7 +132,11 @@ def invert_dictionary(dictionary):
     """
     # TODO: Implement this function
     # Create a new dictionary with values as keys and keys as values
-    pass
+    inverted = {}
+    for key, value in dictionary.items():
+        inverted[value] = key
+    return inverted
+    
 
 
 def filter_dictionary(dictionary, keys_to_keep):
@@ -131,7 +156,14 @@ def filter_dictionary(dictionary, keys_to_keep):
     """
     # TODO: Implement this function
     # Loop through keys_to_keep and add them to result if they exist
-    pass
+
+    
+    filtered = {}
+    for key in keys_to_keep:
+        if key in dictionary:  # check if the key exists
+            filtered[key] = dictionary[key]
+    return filtered
+
 
 
 def group_by_first_letter(words):
@@ -153,7 +185,12 @@ def group_by_first_letter(words):
     #   - Get first letter
     #   - Add word to the list for that letter
     # Hint: Use .setdefault() or check if key exists
-    pass
+    grouped = {}
+    for word in words:
+        if word:  
+            first_letter = word[0].lower()  
+            grouped.setdefault(first_letter, []).append(word)
+    return grouped
 
 
 def calculate_grades_average(students):
@@ -178,7 +215,14 @@ def calculate_grades_average(students):
     # TODO: Implement this function
     # For each student, calculate average of their grades
     # Hint: sum(grades) / len(grades)
-    pass
+    averages = {}
+    for student, grades in students.items():
+        if grades:  # make sure the student has at least one grade
+            avg = sum(grades) / len(grades)
+            averages[student] = round(avg, 2)
+        else:
+            averages[student] = 0.0  # optional: handle empty grade lists
+    return averages
 
 
 def nested_dict_access(data, keys):
@@ -203,7 +247,13 @@ def nested_dict_access(data, keys):
     # TODO: Implement this function
     # Start with data, then traverse using each key
     # Return None if any key is missing
-    pass
+    current = data
+    for key in keys:
+        if isinstance(current, dict) and key in current:
+            current = current[key]
+        else:
+            return None
+    return current
 
 
 # Test cases
